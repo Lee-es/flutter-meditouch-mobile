@@ -1,0 +1,149 @@
+name: meditouch
+description: "Meditouch APP"
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+# 다국어 지원
+
+  # Flutter 공식 다국어 지원
+  flutter_localizations:
+    sdk: flutter
+  # 국제화 및 지역화
+  intl: ^0.20.2
+
+# 상태 관리
+
+  # DI ,비동기 상태 관리 도구 안드로이드 Rxjava + Hilt 느낌 DI의 기능에 초점 물론 퍼블링싱 하고 리슨(옵저버 패턴) ref (자바 Observer<>)감싸고 참조 주소를 가진애 한테 모두 수신 받음
+  flutter_riverpod: ^3.0.3
+  # riverpod 보조도구 annotation
+  riverpod_annotation: ^4.0.0
+
+# 네트워크 & 데이터
+
+  # http 클라이언트
+  dio: ^5.9.0
+  # 네트워크 이미지 캐싱
+  cached_network_image: ^3.4.1
+  # 암호화된 앱 로컬 저장소
+  flutter_secure_storage: ^10.0.0
+  # 키-값 저장소
+  shared_preferences: ^2.5.3
+  # 로컬 관계형 DB
+  drift: ^2.29.0
+  drift_flutter: ^0.2.7
+
+# 라우팅
+
+  # 선언적 라우팅 라이브러리
+  go_router: ^17.0.0
+
+# 의존성 주입
+
+  # 서비스 로케이터 패턴
+  get_it: ^9.1.0
+  # 어노테이션 기반 의존성 주입
+  injectable: ^2.5.2
+
+# UI 라이브러리
+
+  # svg 이미지 랜더링
+  flutter_svg: ^2.2.2
+  # 간격 위젯
+  gap: ^3.0.1
+  cupertino_icons: ^1.0.8
+  # 피그마 디자인 해상도 이전 개발자쓴 도구
+  flutter_screenutil: ^5.9.3
+  # 차트
+  syncfusion_flutter_charts: ^32.1.20
+  # 캘린더
+  table_calendar: ^3.2.0
+
+# 유틸리티
+
+  # url 및 외부 앱 실행
+  url_launcher: ^6.3.2
+  # 앱 패키지 정보 조회
+  package_info_plus: ^9.0.0
+  # 시스템 디렉토리 경로 조회
+  path_provider: ^2.1.5
+  # freezed 어노테이션
+  freezed_annotation: ^3.1.0
+
+  # 함수형 프로그래밍 널/에러/비동기 관련 타입 선언으로 관리 용이
+  fpdart: ^1.2.0
+  json_annotation: ^4.9.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_blue_plus: ^2.0.2
+  connectivity_plus: ^7.0.0
+  permission_handler: ^12.0.1
+  path: ^1.9.1
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+  flutter_lints: ^6.0.0
+  riverpod_lint: ^3.0.3
+  drift_dev: ^2.29.0
+# 코드 자동 생성
+
+  # Dart 코드 생성 도구 실행
+  build_runner: ^2.7.1
+  # json 직렬/역직렬 자동 생성
+  json_serializable: ^6.11.1
+  # Riverpod Provider 생성
+  riverpod_generator: ^4.0.0+1
+  # 의존성 주입 코드 생성
+  injectable_generator: ^2.8.1
+  # 타입 안전 라우팅 코드 생성
+  go_router_builder: ^4.1.1
+  # 불변 클래스 (멤버 변수 final) 및 Union(타입 추정 멤버 변수 여러개가 될수 있을 경우) 타입 생성
+  freezed: ^3.2.3
+
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/icons/
+    - assets/images/
+    - assets/animations/
+    - assets/audio/
+    - assets/video/
+
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/Pretendard/Pretendard-Thin.otf
+          weight: 100
+        - asset: assets/fonts/Pretendard/Pretendard-ExtraLight.otf
+          weight: 200
+        - asset: assets/fonts/Pretendard/Pretendard-Light.otf
+          weight: 300
+        - asset: assets/fonts/Pretendard/Pretendard-Regular.otf
+          weight: 400
+        - asset: assets/fonts/Pretendard/Pretendard-Medium.otf
+          weight: 500
+        - asset: assets/fonts/Pretendard/Pretendard-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/Pretendard/Pretendard-Bold.otf
+          weight: 700
+        - asset: assets/fonts/Pretendard/Pretendard-ExtraBold.otf
+          weight: 800
+        - asset: assets/fonts/Pretendard/Pretendard-Black.otf
+          weight: 900

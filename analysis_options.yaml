@@ -1,0 +1,80 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # analysis_options.yaml (발췌) — 각 규칙에 대한 주석 포함
+    # [Style] 상대 경로 대신 항상 package import 사용.
+    #   장점: 모듈 경계 명확, 리팩터링/모노레포에서 안전.
+    #   OK : import 'package:my_app/widgets/button.dart';
+    #   BAD: import '../widgets/button.dart';
+    always_use_package_imports: true
+
+    # [Style] print() 금지. 로그는 debugPrint / logger 패키지 / dart:developer(log) 사용.
+    #   이유: print는 릴리스 빌드/성능/필터링 관리가 어려움.
+    #   OK : debugPrint('loaded'); // 또는 logger.i(...)
+    #   BAD: print('loaded');
+    avoid_print: true
+
+    # [Style] 가능한 곳은 const 생성자/위젯 사용으로 불필요한 재빌드와 GC 감소.
+    #   OK : const SizedBox(height: 8)
+    #   BAD: SizedBox(height: 8)
+    prefer_const_constructors: true
+
+    # [Style] 불변 컬렉션 리터럴에도 const 부여(특히 위젯 트리 속성).
+    #   OK : const ['A','B'] / const {'k':'v'}
+    #   BAD: ['A','B'] / {'k':'v'}
+    prefer_const_literals_to_create_immutables: true
+
+    # [Style] 문자열은 기본적으로 '단일따옴표' 사용 (내부에 ' 포함 시만 " 고려).
+    #   OK : 'Hello' , "It's fine"
+    #   BAD: "Hello"
+    prefer_single_quotes: true
+
+    # -------------------------------------------------------
+    # Error Prevention (오류 예방)
+    # -------------------------------------------------------
+
+    # [Error] dynamic으로의 메서드/연산 호출 지양. 제네릭/타입 명시로 컴파일 타임 검증.
+    #   OK : (User u).name
+    #   BAD: (dynamic u).name
+    avoid_dynamic_calls: true
+
+    # [Error] dart:io의 느린 비동기 I/O API 남용 금지.
+    #   맥락: 일부 async 메서드는 내부적으로 isolate를 써 오히려 느릴 수 있음.
+    #   파일 존재/메타 조회는 가능하면 한 번에 처리하거나, 별도 isolate로 묶기.
+    #   (UI 스레드 블로킹 위험 시 sync 호출은 반드시 isolate/compute로 넘길 것)
+    avoid_slow_async_io: true
+
+    # [Error] StreamSubscription은 생명주기 종료 시 꼭 cancel() (메모리 누수/리스너 중복 방지).
+    #   예: @override void dispose(){ _sub.cancel(); super.dispose(); }
+    cancel_subscriptions: true
+
+    # [Error] Sink/StreamController/IOSink 등은 사용 후 close()로 자원 해제.
+    #   예: final c = StreamController(); ... c.close();
+    close_sinks: true
+
+    # -------------------------------------------------------
+    # Code Quality (가독성/유지보수성)
+    # -------------------------------------------------------
+
+    # [Quality] 재할당하지 않는 지역 변수는 final로 선언(의도 전달/사고 방지).
+    #   OK : final count = items.length;
+    #   BAD: var count = items.length; count = 10;
+    prefer_final_locals: true
+
+    # [Quality] 선언 시 즉시 초기화되는 final 변수에 불필요한 nullable(?) 금지.
+    #   OK : final String name = 'Lee';
+    #   BAD: final String? name = 'Lee'; // null 아님이 명백
+    unnecessary_nullable_for_final_variable_declarations: true
+
+    # [Quality] 상위 클래스 생성자 인자를 super 파라미터로 간결하게 전달.
+    #   OK : const MyWidget({super.key, required this.title});
+    #   BAD: const MyWidget({Key? key, required this.title}) : super(key: key);
+    use_super_parameters: true
